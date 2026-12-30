@@ -86,6 +86,6 @@ jobs:
           test "$code" -le 1
       - if: failure()
         run: docker logs $(docker ps -aq) 2>&1 | tail -150
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with: { name: "${{ matrix.server }}", path: "${{ matrix.server }}.*" }

@@ -51,7 +51,16 @@ Three things surprised me:
 ## Real servers
 
 <!-- servers -->
-The `servers` workflow starts each server on GitHub's free machines, without a graphics card, and runs every call three times with each library. The results come with the next commit.
+The `servers` workflow starts each server on GitHub's free machines, without a graphics card, with a model of 0.5 billion parameters (Qwen2.5 0.5B Instruct). Every library made every call three times: 96 calls per server. These are the results of [this run](https://github.com/builtbyshailendra/gateway-contract/actions/runs/52807944378) on 30 December 2026. The workflow runs again every Monday.
+
+| Server | Passed | Warnings | Failed | What didn't pass |
+|---|---|---|---|---|
+| vLLM 0.29.0 (CPU image) | 96 | 0 | 0 | |
+| Ollama 0.40.26 | 84 | 12 | 0 | `too-long`: it answered a prompt of 300,000 words. It cut the prompt to its context without an error. |
+| LiteLLM 1.116.0, in front of the same Ollama | 84 | 12 | 0 | `too-long`: the same, passed through from Ollama. |
+| llama.cpp server (image digest `78a923e7…`) | 84 | 0 | 12 | `unknown-model`: it answered with its one loaded model, whatever model name the client sent. That is how llama.cpp works with one model, but a mistyped model name goes unnoticed. |
+
+The four libraries agreed on every call: when one passed, all passed. With these servers and this model, nothing broke a library. The differences were in what the servers do with a request that should fail.
 <!-- /servers -->
 
 ## Run it
