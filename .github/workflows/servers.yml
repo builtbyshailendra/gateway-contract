@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: "23 4 * * 1"
   workflow_dispatch:
+    inputs:
+      servers:
+        description: Only these servers, as JSON
+        default: '["ollama", "litellm", "vllm", "llama.cpp"]'
 permissions:
   contents: read
 defaults:
@@ -26,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        server: [ollama, litellm, vllm, llama.cpp]
+        server: ${{ fromJSON(inputs.servers || '["ollama", "litellm", "vllm", "llama.cpp"]') }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -46,8 +50,9 @@ jobs:
       - name: Start LiteLLM in front of Ollama
         if: matrix.server == 'litellm'
         run: |
-          echo "KEY=sk-$(openssl rand -hex 16)" >> "$GITHUB_ENV"
-          source "$GITHUB_ENV"
+          KEY=sk-$(openssl rand -hex 16) # only for this job
+          echo "::add-mask::$KEY"
+          echo "KEY=$KEY" >> "$GITHUB_ENV"
           docker run -d --name litellm --network host -e LITELLM_MASTER_KEY="$KEY" \
             -v "$PWD/examples/litellm/config.yaml:/app/config.yaml:ro" "$LITELLM_IMAGE" --config /app/config.yaml --port 4000
           curl -sf --retry 120 --retry-connrefused --retry-all-errors --retry-delay 2 localhost:4000/health/liveliness
@@ -84,6 +89,11 @@ jobs:
           code=$?
           cat "${{ matrix.server }}.md"
           test "$code" -le 1
+      - name: What the servers wrote about the prompt that's too long
+        run: |
+          for c in $(docker ps -aq); do
+            docker logs "$c" 2>&1 | grep -iE "truncat|exceed|context (length|size|window)" | cut -c1-300 | tail -4 || true
+          done
       - if: failure()
         run: for c in $(docker ps -aq); do docker logs "$c" 2>&1 | tail -150; done
       - uses: actions/upload-artifact@v5
