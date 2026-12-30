@@ -1,0 +1,38 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  code:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: pip install --quiet -r requirements.txt ruff && pip install --quiet -e .
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+      - name: The deviation table in the README is what the libraries do today
+        run: |
+          gateway-contract deviations --report deviations.json > deviations.md
+          python - <<'PY'
+          import re
+          readme = open("README.md").read()
+          table = re.search(r"<!-- deviations -->\n(.*?)<!-- /deviations -->", readme, re.S).group(1)
+          now = open("deviations.md").read()
+          if table.strip() != now.strip():
+              print("README table differs from this run:\n" + now)
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: deviations, path: "deviations.*" }

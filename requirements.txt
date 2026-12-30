@@ -1,0 +1,4 @@
+langchain-core==1.9.8
+langchain-openai==1.8.11
+openai==3.76.1
+pytest==9.2.0
