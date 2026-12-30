@@ -57,7 +57,7 @@ jobs:
       - name: Start vLLM on the processor
         if: matrix.server == 'vllm'
         run: |
-          docker run -d --name vllm --network host --shm-size 4g -e VLLM_CPU_KVCACHE_SPACE=2 "$VLLM_IMAGE" \
+          docker run -d --name vllm --network host --shm-size 4g -e VLLM_CPU_KVCACHE_SPACE=1 "$VLLM_IMAGE" \
             --model Qwen/Qwen2.5-0.5B-Instruct --dtype float32 --max-model-len 4096 \
             --enable-auto-tool-choice --tool-call-parser hermes
           for _ in $(seq 1200); do curl -sf localhost:8000/health > /dev/null && break; sleep 1; done
