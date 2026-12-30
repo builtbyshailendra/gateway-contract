@@ -24,7 +24,7 @@ Ollama, vLLM, llama.cpp, LiteLLM and many gateways say they are "OpenAI-compatib
 
 ## Which server mistakes break which library
 
-The repository has a fake server with fixed answers. It answers correctly, or it makes one mistake that real servers make. The `ci` workflow runs all four libraries against each mistake on every push, and fails if this table changes:
+The repository has a fake server with fixed answers. It answers correctly, or it makes one of nine mistakes in the format of its answers. The `ci` workflow runs all four libraries against each mistake on every push, and fails if this table changes:
 
 <!-- deviations -->
 | The server … | openai (Python) 3.76.1 | LangChain (Python) 1.8.11 | openai (JavaScript) 7.82.1 | AI SDK (JavaScript) 3.0.112 |
@@ -56,7 +56,7 @@ The `servers` workflow starts each server on GitHub's free machines, without a g
 | Server | Passed | Warnings | Failed | What didn't pass |
 |---|---|---|---|---|
 | vLLM 0.29.0 (CPU image) | 96 | 0 | 0 | |
-| Ollama 0.40.26 | 84 | 12 | 0 | `too-long`: it answered a prompt of 300,000 words. It cut the prompt to its context without an error. |
+| Ollama 0.40.26 | 84 | 12 | 0 | `too-long`: it answered a prompt of 300,000 words. It gave no error, so it most likely cut the prompt to fit its context. |
 | LiteLLM 1.116.0, in front of the same Ollama | 84 | 12 | 0 | `too-long`: the same, passed through from Ollama. |
 | llama.cpp server (image digest `78a923e7…`) | 84 | 0 | 12 | `unknown-model`: it answered with its one loaded model, whatever model name the client sent. That is how llama.cpp works with one model, but a mistyped model name goes unnoticed. |
 
