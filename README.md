@@ -20,7 +20,7 @@ Ollama, vLLM, llama.cpp, LiteLLM and many gateways say they are "OpenAI-compatib
 | `stream-usage` | Token counts at the end of a stream, when the client asks for them. |
 | `structured` | JSON that fits a schema. |
 | `unknown-model` | One clear 4xx error, without retries. |
-| `too-long` | One clear 4xx error for a prompt of 300,000 words. An answer counts as a warning, because the server must have cut the prompt without saying so. |
+| `too-long` | One clear 4xx error for a prompt of 300,000 words. An answer counts as a warning, because it doesn't tell the client whether the server read the whole prompt. |
 
 ## Which server mistakes break which library
 
@@ -56,7 +56,7 @@ The `servers` workflow starts each server on GitHub's free machines, without a g
 | Server | Passed | Warnings | Failed | What didn't pass |
 |---|---|---|---|---|
 | vLLM 0.36.0 (CPU image) | 96 | 0 | 0 | vLLM 0.29.0 gave the same result in an earlier run. |
-| Ollama 0.40.26 | 84 | 12 | 0 | `too-long`: it answered a prompt of 300,000 words. It gave no error, so it most likely cut the prompt to fit its context. |
+| Ollama 0.40.26 | 84 | 12 | 0 | `too-long`: it answered a prompt of 300,000 words without an error. [Its own log](https://github.com/builtbyshailendra/gateway-contract/actions/runs/52827500433) says `truncating input prompt limit=2050 prompt=300030`, so it kept 2,050 of 300,030 tokens. The client doesn't hear about that. |
 | LiteLLM 1.116.0, in front of the same Ollama | 84 | 12 | 0 | `too-long`: the same, passed through from Ollama. |
 | llama.cpp server (image digest `78a923e7…`) | 84 | 0 | 12 | `unknown-model`: it answered with its one loaded model, whatever model name the client sent. That is how llama.cpp works with one model, but a mistyped model name goes unnoticed. |
 
