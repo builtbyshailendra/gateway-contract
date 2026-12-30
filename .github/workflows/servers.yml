@@ -1,0 +1,91 @@
+name: servers
+# Starts real OpenAI-compatible servers on GitHub's free machines, without a
+# graphics card, and runs every client on every call three times.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  OLLAMA_IMAGE: ollama/ollama:0.40.26
+  LITELLM_IMAGE: litellm/litellm:v1.116.0
+  VLLM_IMAGE: public.ecr.aws/q9t5s3a7/vllm-cpu-release-repo:v0.29.0
+  LLAMACPP_IMAGE: ghcr.io/ggml-org/llama.cpp:server
+jobs:
+  server:
+    name: ${{ matrix.server }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [ollama, litellm, vllm, llama.cpp]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: pip install --quiet -r requirements.txt && pip install --quiet -e .
+      - name: Start Ollama
+        if: matrix.server == 'ollama' || matrix.server == 'litellm'
+        run: |
+          docker run -d --name ollama --network host "$OLLAMA_IMAGE"
+          curl -sf --retry 60 --retry-connrefused --retry-all-errors --retry-delay 1 localhost:11434/api/version
+          docker exec ollama ollama pull qwen2.5:0.5b
+          echo "BASE=http://127.0.0.1:11434/v1" >> "$GITHUB_ENV"
+          echo "MODEL=qwen2.5:0.5b" >> "$GITHUB_ENV"
+          echo "IMAGE=$OLLAMA_IMAGE" >> "$GITHUB_ENV"
+      - name: Start LiteLLM in front of Ollama
+        if: matrix.server == 'litellm'
+        run: |
+          echo "KEY=sk-$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+          source "$GITHUB_ENV"
+          docker run -d --name litellm --network host -e LITELLM_MASTER_KEY="$KEY" \
+            -v "$PWD/examples/litellm/config.yaml:/app/config.yaml:ro" "$LITELLM_IMAGE" --config /app/config.yaml --port 4000
+          curl -sf --retry 120 --retry-connrefused --retry-all-errors --retry-delay 2 localhost:4000/health/liveliness
+          echo "BASE=http://127.0.0.1:4000/v1" >> "$GITHUB_ENV"
+          echo "MODEL=qwen2.5-0.5b" >> "$GITHUB_ENV"
+          echo "IMAGE=$LITELLM_IMAGE" >> "$GITHUB_ENV"
+      - name: Start vLLM on the processor
+        if: matrix.server == 'vllm'
+        run: |
+          docker run -d --name vllm --network host --shm-size 4g -e VLLM_CPU_KVCACHE_SPACE=2 "$VLLM_IMAGE" \
+            --model Qwen/Qwen2.5-0.5B-Instruct --dtype float32 --max-model-len 4096 \
+            --enable-auto-tool-choice --tool-call-parser hermes
+          for _ in $(seq 1200); do curl -sf localhost:8000/health > /dev/null && break; sleep 1; done
+          curl -sf localhost:8000/v1/models
+          echo "BASE=http://127.0.0.1:8000/v1" >> "$GITHUB_ENV"
+          echo "MODEL=Qwen/Qwen2.5-0.5B-Instruct" >> "$GITHUB_ENV"
+          echo "IMAGE=$VLLM_IMAGE" >> "$GITHUB_ENV"
+      - name: Start llama.cpp's server
+        if: matrix.server == 'llama.cpp'
+        run: |
+          docker run -d --name llamacpp --network host "$LLAMACPP_IMAGE" \
+            -hf Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M --jinja --ctx-size 4096 --port 8080 --alias qwen2.5-0.5b
+          for _ in $(seq 900); do curl -sf localhost:8080/health > /dev/null && break; sleep 1; done
+          curl -sf localhost:8080/v1/models
+          echo "BASE=http://127.0.0.1:8080/v1" >> "$GITHUB_ENV"
+          echo "MODEL=qwen2.5-0.5b" >> "$GITHUB_ENV"
+          echo "IMAGE=$LLAMACPP_IMAGE@$(docker inspect --format '{{index .RepoDigests 0}}' "$LLAMACPP_IMAGE" | cut -d@ -f2)" >> "$GITHUB_ENV"
+      - name: Run every client on every call, three times
+        run: |
+          # A failing call is a finding, not a broken build. The build breaks only if gateway-contract itself crashes.
+          set +e
+          gateway-contract run --base-url "$BASE" --model "$MODEL" --api-key-env KEY --repeat 3 --jobs 1 \
+            --name "${{ matrix.server }} ($IMAGE)" --report "${{ matrix.server }}.json" > "${{ matrix.server }}.md"
+          code=$?
+          cat "${{ matrix.server }}.md"
+          test "$code" -le 1
+      - if: failure()
+        run: docker logs $(docker ps -aq) 2>&1 | tail -150
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.server }}", path: "${{ matrix.server }}.*" }

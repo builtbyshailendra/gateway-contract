@@ -1,0 +1,10 @@
+{
+  "name": "gateway-contract-clients",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "3.0.112",
+    "ai": "7.1.23",
+    "openai": "7.82.1"
+  }
+}

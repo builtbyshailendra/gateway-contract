@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gateway-contract"
+version = "0.1.0"
+description = "Run the client libraries that apps use against an OpenAI-compatible server, and see which calls break."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["openai>=1.40", "langchain-openai>=0.3"]
+
+[project.scripts]
+gateway-contract = "gateway_contract.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["gateway_contract*"]
+
+[tool.setuptools.package-data]
+"gateway_contract.clients" = ["js/*.mjs", "js/*.json"]
+
+[tool.ruff]
+line-length = 130

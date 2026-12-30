@@ -1,0 +1,43 @@
+{
+ "question": "Say hello in five words.",
+ "toolQuestion": "What is the weather in Pune? Use the tool.",
+ "structuredQuestion": "Give the weather in Pune as JSON with the city and the temperature in Celsius.",
+ "unknownModel": "gateway-contract-no-such-model",
+ "tooLongWords": 300000,
+ "weatherTool": {
+  "type": "function",
+  "function": {
+   "name": "get_weather",
+   "description": "Get the current weather in a city.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "city": {
+      "type": "string",
+      "description": "The city"
+     }
+    },
+    "required": [
+     "city"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "weatherSchema": {
+  "type": "object",
+  "properties": {
+   "city": {
+    "type": "string"
+   },
+   "temperature_c": {
+    "type": "number"
+   }
+  },
+  "required": [
+   "city",
+   "temperature_c"
+  ],
+  "additionalProperties": false
+ }
+}
