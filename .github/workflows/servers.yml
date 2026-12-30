@@ -16,7 +16,7 @@ defaults:
 env:
   OLLAMA_IMAGE: ollama/ollama:0.40.26
   LITELLM_IMAGE: litellm/litellm:v1.116.0
-  VLLM_IMAGE: public.ecr.aws/q9t5s3a7/vllm-cpu-release-repo:v0.29.0
+  VLLM_IMAGE: vllm/vllm-openai-cpu:v0.36.0-x86_64
   LLAMACPP_IMAGE: ghcr.io/ggml-org/llama.cpp:server
 jobs:
   server:
