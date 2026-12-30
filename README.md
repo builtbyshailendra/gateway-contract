@@ -51,11 +51,11 @@ Three things surprised me:
 ## Real servers
 
 <!-- servers -->
-The `servers` workflow starts each server on GitHub's free machines, without a graphics card, with a model of 0.5 billion parameters (Qwen2.5 0.5B Instruct). Every library made every call three times: 96 calls per server. These are the results of [this run](https://github.com/builtbyshailendra/gateway-contract/actions/runs/52807944378) on 30 December 2026. The workflow runs again every Monday.
+The `servers` workflow starts each server on GitHub's free machines, without a graphics card, with a model of 0.5 billion parameters (Qwen2.5 0.5B Instruct). Every library made every call three times: 96 calls per server. These are the results of [this run](https://github.com/builtbyshailendra/gateway-contract/actions/runs/52813551481) on 30 December 2026. The workflow runs again every Monday.
 
 | Server | Passed | Warnings | Failed | What didn't pass |
 |---|---|---|---|---|
-| vLLM 0.29.0 (CPU image) | 96 | 0 | 0 | |
+| vLLM 0.36.0 (CPU image) | 96 | 0 | 0 | vLLM 0.29.0 gave the same result in an earlier run. |
 | Ollama 0.40.26 | 84 | 12 | 0 | `too-long`: it answered a prompt of 300,000 words. It gave no error, so it most likely cut the prompt to fit its context. |
 | LiteLLM 1.116.0, in front of the same Ollama | 84 | 12 | 0 | `too-long`: the same, passed through from Ollama. |
 | llama.cpp server (image digest `78a923e7…`) | 84 | 0 | 12 | `unknown-model`: it answered with its one loaded model, whatever model name the client sent. That is how llama.cpp works with one model, but a mistyped model name goes unnoticed. |
