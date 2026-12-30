@@ -85,7 +85,7 @@ jobs:
           cat "${{ matrix.server }}.md"
           test "$code" -le 1
       - if: failure()
-        run: docker logs $(docker ps -aq) 2>&1 | tail -150
+        run: for c in $(docker ps -aq); do docker logs "$c" 2>&1 | tail -150; done
       - uses: actions/upload-artifact@v5
         if: always()
         with: { name: "${{ matrix.server }}", path: "${{ matrix.server }}.*" }
