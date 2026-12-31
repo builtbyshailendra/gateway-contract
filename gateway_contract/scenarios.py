@@ -91,7 +91,7 @@ def judge_error(scenario: str, seen: dict, requests: int) -> tuple[str, str]:
     error = seen.get("error")
     if not error:
         if scenario == "too-long":
-            return WARN, "The server answered. It probably cut the prompt without saying so."
+            return WARN, "The server answered. The answer doesn't tell whether it read the whole prompt."
         return FAIL, "The server answered, although the model doesn't exist."
     status = error.get("status")
     notes = []
