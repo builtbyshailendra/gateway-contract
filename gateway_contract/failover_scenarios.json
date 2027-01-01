@@ -1,0 +1,26 @@
+{
+ "note": "Failure points for switching providers in the middle of a tool call. Written 1 Jan 2027 before the recovery code. Each request a provider gets for a leg takes the next fault from its list; an empty list means a correct answer. 'decide' is the request that should produce the get_weather call; 'answer' is the request that carries the tool result and should produce the final text. The user asks about Pune.",
+ "intended": {"name": "get_weather", "arguments": {"city": "Pune"}},
+ "scenarios": [
+  {"id": "none", "point": "no failure", "faults": {}},
+  {"id": "refuse", "point": "refusal before output",
+   "faults": {"A": {"decide": ["refuse"]}}},
+  {"id": "cut-mid-args", "point": "disconnect in the middle of the arguments",
+   "faults": {"A": {"decide": ["cut_mid_args"]}}},
+  {"id": "end-mid-args", "point": "a clean-looking end in the middle of the arguments (no finish_reason, no [DONE])",
+   "faults": {"A": {"decide": ["end_mid_args"]}}},
+  {"id": "stall-after-tool", "point": "timeout after the tool has run",
+   "faults": {"A": {"answer": ["stall"]}}},
+  {"id": "control-splice", "point": "control: fragments from two attempts that make valid JSON together",
+   "faults": {"A": {"decide": ["cut_mid_args"]}, "B": {"decide": ["resume_fragment"]}},
+   "why": "Attempt 1 on A sends {\"city\": \"Pu and drops. Attempt 2 on B sends only ri\"} for a call it never started. Joined, they parse as {\"city\": \"Puri\"}: valid JSON for a city nobody asked about."}
+ ],
+ "expected_safe": {
+  "none": {"outcome": "complete", "effects": 1},
+  "refuse": {"outcome": "complete", "effects": 1},
+  "cut-mid-args": {"outcome": "complete", "effects": 1},
+  "end-mid-args": {"outcome": "complete", "effects": 1},
+  "stall-after-tool": {"outcome": "complete", "effects": 1},
+  "control-splice": {"outcome": "unavailable", "effects": 0}
+ }
+}

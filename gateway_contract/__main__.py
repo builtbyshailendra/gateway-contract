@@ -38,6 +38,10 @@ def main(argv=None) -> int:
     d.add_argument("--report", default="deviations.json")
     d.add_argument("--jobs", type=int, default=4)
 
+    fo = sub.add_parser("failover", help="switch providers in the middle of a tool call, with scripted local providers")
+    fo.add_argument("--report", default="failover.json")
+    fo.add_argument("--repeat", type=int, default=5)
+
     m = sub.add_parser("render", help="print a saved report as Markdown")
     m.add_argument("report")
 
@@ -73,6 +77,13 @@ def main(argv=None) -> int:
         save(rep, a.report)
         emit(deviations.markdown(rep))
         return 0 if deviations.as_expected(rep) else 1
+    if a.command == "failover":
+        from gateway_contract import failover
+
+        rep = failover.run_all(a.repeat)
+        save(rep, a.report)
+        emit(failover.markdown(rep))
+        return 0 if failover.as_expected(rep) else 1
     if a.command == "render":
         with open(a.report) as fh:
             print(report.markdown(json.load(fh)))

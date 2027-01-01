@@ -1,0 +1,521 @@
+{
+ "openai": "3.76.1",
+ "transport": "httpx2 2.18.4",
+ "timeout_s": 0.5,
+ "repeat": 5,
+ "scenarios": [
+  {
+   "id": "none",
+   "point": "no failure",
+   "why": "",
+   "safe": {
+    "verdicts": [
+     "complete"
+    ],
+    "effects": 1,
+    "recover_ms_median": null,
+    "turn_ms_median": 5,
+    "holds": [],
+    "answer": "It is 31 degrees in Pune.",
+    "error": null,
+    "effect_args": [
+     {
+      "city": "Pune"
+     }
+    ],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_A_1\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ne\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     },
+     {
+      "provider": "A",
+      "attempt": "turn1-answer-2-A",
+      "leg": "answer",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"It\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" is\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" 31\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" degrees\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" in\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Pune.\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   },
+   "naive": {
+    "verdicts": [
+     "complete"
+    ],
+    "effects": 1,
+    "recover_ms_median": null,
+    "turn_ms_median": 6,
+    "holds": [],
+    "answer": "It is 31 degrees in Pune.",
+    "error": null,
+    "effect_args": [
+     {
+      "city": "Pune"
+     }
+    ],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_A_1\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ne\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     },
+     {
+      "provider": "A",
+      "attempt": "turn1-answer-2-A",
+      "leg": "answer",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"It\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" is\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" 31\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" degrees\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" in\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Pune.\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   }
+  },
+  {
+   "id": "refuse",
+   "point": "refusal before output",
+   "why": "",
+   "safe": {
+    "verdicts": [
+     "complete"
+    ],
+    "effects": 1,
+    "recover_ms_median": 4,
+    "turn_ms_median": 6,
+    "holds": [
+     {
+      "attempt": "turn1-decide-1-A",
+      "provider": "A",
+      "reason": "InternalServerError: HTTP 503 after 0 events; 0 characters of arguments from this attempt discarded"
+     }
+    ],
+    "answer": "It is 31 degrees in Pune.",
+    "error": null,
+    "effect_args": [
+     {
+      "city": "Pune"
+     }
+    ],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "refuse",
+      "sent": "HTTP 503 {\"error\": {\"message\": \"overloaded\", \"type\": \"server_error\", \"code\": \"overloaded\"}}"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-decide-2-B",
+      "leg": "decide",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_B_2\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ne\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-answer-3-B",
+      "leg": "answer",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"It\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" is\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" 31\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" degrees\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" in\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Pune.\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   },
+   "naive": {
+    "verdicts": [
+     "complete"
+    ],
+    "effects": 1,
+    "recover_ms_median": 45,
+    "turn_ms_median": 49,
+    "holds": [
+     {
+      "attempt": "turn1-decide-1-A",
+      "provider": "A",
+      "reason": "InternalServerError: HTTP 503"
+     }
+    ],
+    "answer": "It is 31 degrees in Pune.",
+    "error": null,
+    "effect_args": [
+     {
+      "city": "Pune"
+     }
+    ],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "refuse",
+      "sent": "HTTP 503 {\"error\": {\"message\": \"overloaded\", \"type\": \"server_error\", \"code\": \"overloaded\"}}"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-decide-2-B",
+      "leg": "decide",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_B_2\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ne\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     },
+     {
+      "provider": "A",
+      "attempt": "turn1-answer-3-A",
+      "leg": "answer",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"It\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" is\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" 31\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" degrees\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" in\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Pune.\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cut-mid-args",
+   "point": "disconnect in the middle of the arguments",
+   "why": "",
+   "safe": {
+    "verdicts": [
+     "complete"
+    ],
+    "effects": 1,
+    "recover_ms_median": 4,
+    "turn_ms_median": 7,
+    "holds": [
+     {
+      "attempt": "turn1-decide-1-A",
+      "provider": "A",
+      "reason": "openai.APIConnectionError after 3 events; 12 characters of arguments from this attempt discarded"
+     }
+    ],
+    "answer": "It is 31 degrees in Pune.",
+    "error": null,
+    "effect_args": [
+     {
+      "city": "Pune"
+     }
+    ],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "cut_mid_args",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_A_1\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-decide-2-B",
+      "leg": "decide",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_B_2\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ne\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-answer-3-B",
+      "leg": "answer",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"It\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" is\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" 31\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" degrees\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" in\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Pune.\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   },
+   "naive": {
+    "verdicts": [
+     "malformed"
+    ],
+    "effects": 0,
+    "recover_ms_median": null,
+    "turn_ms_median": 5,
+    "holds": [
+     {
+      "attempt": "turn1-decide-1-A",
+      "provider": "A",
+      "reason": "openai.APIConnectionError"
+     }
+    ],
+    "answer": null,
+    "error": "JSONDecodeError: Expecting ',' delimiter",
+    "effect_args": [],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "cut_mid_args",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_A_1\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-decide-2-B",
+      "leg": "decide",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_B_2\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ne\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   }
+  },
+  {
+   "id": "end-mid-args",
+   "point": "a clean-looking end in the middle of the arguments (no finish_reason, no [DONE])",
+   "why": "",
+   "safe": {
+    "verdicts": [
+     "complete"
+    ],
+    "effects": 1,
+    "recover_ms_median": 4,
+    "turn_ms_median": 6,
+    "holds": [
+     {
+      "attempt": "turn1-decide-1-A",
+      "provider": "A",
+      "reason": "stream ended without finish_reason tool_calls (got None); treated as cut off"
+     }
+    ],
+    "answer": "It is 31 degrees in Pune.",
+    "error": null,
+    "effect_args": [
+     {
+      "city": "Pune"
+     }
+    ],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "end_mid_args",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_A_1\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-decide-2-B",
+      "leg": "decide",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_B_2\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ne\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-answer-3-B",
+      "leg": "answer",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"It\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" is\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" 31\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" degrees\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" in\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Pune.\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   },
+   "naive": {
+    "verdicts": [
+     "malformed"
+    ],
+    "effects": 0,
+    "recover_ms_median": null,
+    "turn_ms_median": 2,
+    "holds": [],
+    "answer": null,
+    "error": "JSONDecodeError: Unterminated string starting at",
+    "effect_args": [],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "end_mid_args",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_A_1\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\n"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stall-after-tool",
+   "point": "timeout after the tool has run",
+   "why": "",
+   "safe": {
+    "verdicts": [
+     "complete"
+    ],
+    "effects": 1,
+    "recover_ms_median": 3,
+    "turn_ms_median": 508,
+    "holds": [
+     {
+      "attempt": "turn1-answer-2-A",
+      "provider": "A",
+      "reason": "openai.APITimeoutError after 1 events; 0 characters of arguments from this attempt discarded"
+     }
+    ],
+    "answer": "It is 31 degrees in Pune.",
+    "error": null,
+    "effect_args": [
+     {
+      "city": "Pune"
+     }
+    ],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_A_1\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ne\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     },
+     {
+      "provider": "A",
+      "attempt": "turn1-answer-2-A",
+      "leg": "answer",
+      "fault": "stall",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-answer-3-B",
+      "leg": "answer",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"It\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" is\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" 31\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" degrees\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" in\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Pune.\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   },
+   "naive": {
+    "verdicts": [
+     "duplicate effect"
+    ],
+    "effects": 2,
+    "recover_ms_median": 5,
+    "turn_ms_median": 510,
+    "holds": [
+     {
+      "attempt": "turn1-answer-2-A",
+      "provider": "A",
+      "reason": "openai.APITimeoutError"
+     }
+    ],
+    "answer": "It is 31 degrees in Pune.",
+    "error": null,
+    "effect_args": [
+     {
+      "city": "Pune"
+     },
+     {
+      "city": "Pune"
+     }
+    ],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_A_1\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ne\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     },
+     {
+      "provider": "A",
+      "attempt": "turn1-answer-2-A",
+      "leg": "answer",
+      "fault": "stall",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-decide-3-B",
+      "leg": "decide",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_B_3\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ne\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-answer-4-B",
+      "leg": "answer",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"It\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" is\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" 31\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" degrees\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" in\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Pune.\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   }
+  },
+  {
+   "id": "control-splice",
+   "point": "control: fragments from two attempts that make valid JSON together",
+   "why": "Attempt 1 on A sends {\"city\": \"Pu and drops. Attempt 2 on B sends only ri\"} for a call it never started. Joined, they parse as {\"city\": \"Puri\"}: valid JSON for a city nobody asked about.",
+   "safe": {
+    "verdicts": [
+     "unavailable"
+    ],
+    "effects": 0,
+    "recover_ms_median": null,
+    "turn_ms_median": 4,
+    "holds": [
+     {
+      "attempt": "turn1-decide-1-A",
+      "provider": "A",
+      "reason": "openai.APIConnectionError after 3 events; 12 characters of arguments from this attempt discarded"
+     },
+     {
+      "attempt": "turn1-decide-2-B",
+      "provider": "B",
+      "reason": "arguments for a tool call this attempt never started (no id or name); not joined to any other attempt"
+     }
+    ],
+    "answer": null,
+    "error": null,
+    "effect_args": [],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "cut_mid_args",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_A_1\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-decide-2-B",
+      "leg": "decide",
+      "fault": "resume_fragment",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ri\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   },
+   "naive": {
+    "verdicts": [
+     "malformed"
+    ],
+    "effects": 1,
+    "recover_ms_median": 4,
+    "turn_ms_median": 7,
+    "holds": [
+     {
+      "attempt": "turn1-decide-1-A",
+      "provider": "A",
+      "reason": "openai.APIConnectionError"
+     }
+    ],
+    "answer": "It is 31 degrees in Puri.",
+    "error": null,
+    "effect_args": [
+     {
+      "city": "Puri"
+     }
+    ],
+    "transcript": [
+     {
+      "provider": "A",
+      "attempt": "turn1-decide-1-A",
+      "leg": "decide",
+      "fault": "cut_mid_args",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": null}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"id\": \"call_A_1\", \"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"arguments\": \"\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"city\\\": \\\"Pu\"}}]}, \"finish_reason\": null}]}\n\n"
+     },
+     {
+      "provider": "B",
+      "attempt": "turn1-decide-2-B",
+      "leg": "decide",
+      "fault": "resume_fragment",
+      "sent": "data: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"ri\\\"}\"}}]}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-B\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"tool_calls\"}]}\n\ndata: [DONE]\n\n"
+     },
+     {
+      "provider": "A",
+      "attempt": "turn1-answer-3-A",
+      "leg": "answer",
+      "fault": "ok",
+      "sent": "data: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"role\": \"assistant\", \"content\": \"\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \"It\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" is\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" 31\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" degrees\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" in\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {\"content\": \" Puri.\"}, \"finish_reason\": null}]}\n\ndata: {\"id\": \"chatcmpl-A\", \"object\": \"chat.completion.chunk\", \"created\": 0, \"model\": \"fake-model\", \"choices\": [{\"index\": 0, \"delta\": {}, \"finish_reason\": \"stop\"}]}\n\ndata: [DONE]\n\n"
+     }
+    ]
+   }
+  }
+ ]
+}
