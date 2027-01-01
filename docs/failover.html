@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gateway-contract: switching providers in the middle of a tool call</title>
+<style>
+  :root { --ink: #1d1d1f; --muted: #6b6b70; --line: #d9d9de; --a: #2563eb; --b: #059669; --bad: #dc2626; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fafafa; }
+  header { padding: 20px 24px 6px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); max-width: 75ch; }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 24px; }
+  .group { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .group span { color: var(--muted); font-size: 13px; margin-right: 4px; }
+  button { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); gap: 18px; padding: 6px 24px 32px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .lane { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--a); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+  .lane.B { border-left-color: var(--b); }
+  .lane h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+  .lane h3 small { color: var(--muted); font-weight: 400; }
+  .events { display: flex; flex-wrap: wrap; gap: 4px; }
+  .ev { font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 3px 6px; border-radius: 4px; background: #eef2ff; }
+  .lane.B .ev { background: #ecfdf5; }
+  .ev.stop { background: #fee2e2; color: var(--bad); font-weight: 600; }
+  .hold { font-size: 13px; color: var(--bad); margin-top: 6px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+  .card h2 { font-size: 14px; margin: 0 0 6px; }
+  .verdict { font-weight: 700; }
+  .verdict.bad { color: var(--bad); }
+  .journal li { font: 12px/1.4 ui-monospace, Menlo, monospace; }
+  .why { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pull the connection in the middle of a tool call</h1>
+  <p>Two local fake providers, A (blue) and B (green), stream a forced <code>get_weather</code> call to the real openai Python client. Pick where provider A fails, then compare a consumer that keeps each attempt apart with one that joins whatever arrives. The journal on the right is the tool: every line is an action the outside world would see.</p>
+</header>
+<div class="controls">
+  <div class="group" id="points"><span>Failure</span></div>
+  <div class="group" id="kinds"><span>Consumer</span></div>
+</div>
+<main>
+  <section id="lanes"></section>
+  <section>
+    <div class="card"><h2>What the application sees</h2><div id="result"></div></div>
+    <div class="card"><h2>Tool journal</h2><ol class="journal" id="journal"></ol></div>
+    <p class="why" id="why"></p>
+    <p class="why" id="versions"></p>
+  </section>
+</main>
+<script src="failover-data.js"></script>
+<script>
+(function () {
+  var D = window.FAILOVER;
+  var KINDS = { safe: "Keeps attempts apart", naive: "Joins whatever arrives" };
+  var STOPS = { refuse: "HTTP 503 before any output", cut_mid_args: "connection dropped", end_mid_args: "stream ended: no finish_reason, no [DONE]",
+                stall: "no bytes for " + D.timeout_s + " s: timeout", resume_fragment: "" };
+  var state = { point: D.scenarios[1].id, kind: "safe" };
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function label(payload) {
+    if (payload === "[DONE]") return "[DONE]";
+    var obj; try { obj = JSON.parse(payload); } catch (e) { return payload.slice(0, 30); }
+    var c = (obj.choices || [])[0] || {}, d = c.delta || {};
+    if (c.finish_reason) return "finish: " + c.finish_reason;
+    if (d.tool_calls) {
+      var t = d.tool_calls[0];
+      if (t.id) return "call " + t.id + " " + t.function.name;
+      return "args " + JSON.stringify(t.function.arguments);
+    }
+    if (d.content) return JSON.stringify(d.content);
+    if (d.role) return "role";
+    return "event";
+  }
+  function buttons(id, options, key) {
+    var g = document.getElementById(id);
+    options.forEach(function (o) {
+      var b = el("button", { type: "button", "data-v": o.v }, o.label);
+      b.addEventListener("click", function () { state[key] = o.v; draw(); });
+      g.appendChild(b);
+    });
+  }
+  function draw() {
+    [["points", "point"], ["kinds", "kind"]].forEach(function (p) {
+      Array.prototype.forEach.call(document.getElementById(p[0]).querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-v") === state[p[1]] ? "true" : "false");
+      });
+    });
+    var s = D.scenarios.filter(function (x) { return x.id === state.point; })[0], k = s[state.kind];
+    var lanes = document.getElementById("lanes");
+    lanes.innerHTML = "";
+    var holdBy = {};
+    k.holds.forEach(function (h) { holdBy[h.attempt] = h.reason; });
+    k.transcript.forEach(function (t) {
+      var lane = el("div", { "class": "lane " + t.provider });
+      lane.appendChild(el("h3", {}, "Provider " + t.provider + " \u00b7 " + (t.leg === "decide" ? "asks for the tool call" : "answers with the tool result")))
+        .appendChild(el("small", {}, "  attempt " + t.attempt));
+      var evs = el("div", { "class": "events" });
+      if (t.sent.indexOf("HTTP ") === 0) {
+        evs.appendChild(el("span", { "class": "ev stop" }, STOPS.refuse));
+      } else {
+        t.sent.split("\n\n").forEach(function (chunk) {
+          if (chunk.indexOf("data: ") === 0) evs.appendChild(el("span", { "class": "ev" }, label(chunk.slice(6))));
+        });
+        if (STOPS[t.fault]) evs.appendChild(el("span", { "class": "ev stop" }, STOPS[t.fault]));
+      }
+      lane.appendChild(evs);
+      if (holdBy[t.attempt]) lane.appendChild(el("div", { "class": "hold" }, (state.kind === "safe" ? "Held: " : "Failed, kept going: ") + holdBy[t.attempt]));
+      lanes.appendChild(lane);
+    });
+    var result = document.getElementById("result");
+    result.innerHTML = "";
+    var bad = k.verdict !== "complete" && !(state.kind === "safe" && k.verdict === "unavailable");
+    result.appendChild(el("div", { "class": "verdict" + (bad ? " bad" : "") }, k.verdict));
+    result.appendChild(el("div", {}, k.answer ? "Answer: " + k.answer : (k.error ? "Error: " + k.error : "No answer: every provider was held.")));
+    if (k.turn_ms != null) result.appendChild(el("div", { "class": "why" }, "Whole turn " + k.turn_ms + " ms" + (k.recover_ms != null ? ", switched " + k.recover_ms + " ms after the failure" : "")));
+    var journal = document.getElementById("journal");
+    journal.innerHTML = "";
+    if (!k.effects.length) journal.appendChild(el("li", {}, "nothing ran"));
+    k.effects.forEach(function (e) { journal.appendChild(el("li", {}, "get_weather(" + JSON.stringify(e) + ")")); });
+    document.getElementById("why").textContent = s.why || "";
+  }
+  buttons("points", D.scenarios.map(function (s) { return { v: s.id, label: s.point }; }), "point");
+  buttons("kinds", Object.keys(KINDS).map(function (k) { return { v: k, label: KINDS[k] }; }), "kind");
+  document.getElementById("versions").textContent = "Recorded with openai " + D.openai + " (Python) and " + D.transport + ".";
+  draw();
+  window.__failoverDemo = { state: state, draw: draw };
+})();
+</script>
+</body>
+</html>

@@ -63,6 +63,44 @@ The `servers` workflow starts each server on GitHub's free machines, without a g
 The four libraries agreed on every call: when one passed, all passed. With these servers and this model, nothing broke a library. The differences were in what the servers do with a request that should fail.
 <!-- /servers -->
 
+## Switching providers in the middle of a tool call
+
+An application streams a tool call from one provider, the provider fails halfway, and the application moves to another. If it joins what the first provider sent to what the second one sends, it can run a tool with broken arguments, or with arguments that parse but that nobody asked for. If it asks again from the start after the tool has already run, the tool runs twice.
+
+`gateway-contract failover` scripts those failures with two local fake providers and drives them with the real openai Python client (3.76.1, on httpx2 2.18.4, retries off, 0.5 s read timeout). It compares two consumers:
+
+- **Keeps attempts apart:** every attempt has its own id, sent to the provider as `X-Attempt-Id`, and its own buffer. A tool call is used only when one attempt delivered all of it: a start with an id and a name, arguments that parse and fit the tool, and `finish_reason: tool_calls`. Anything less is held with the exact reason, and the whole request goes to the next provider. Once the tool has run, only the request that carries the tool's result is ever sent again.
+- **Joins whatever arrives:** one buffer across attempts, the end of a stream taken as the end of the call, and the turn started again from the user's message if the final answer fails.
+
+The failure points and the expected results were written down before the code ([failover_scenarios.json](gateway_contract/failover_scenarios.json)). Five runs of each, one local run:
+
+<!-- failover -->
+| Failure point | Keeps attempts apart | Joins whatever arrives | Tool runs (apart / joined) | Apart: switch after the failure | Apart: whole turn |
+|---|---|---|---|---|---|
+| no failure | complete | complete | 1 / 1 | — | 5 ms |
+| refusal before output | complete | complete | 1 / 1 | 4 ms | 6 ms |
+| disconnect in the middle of the arguments | complete | malformed | 1 / 0 | 4 ms | 7 ms |
+| a clean-looking end in the middle of the arguments (no finish_reason, no [DONE]) | complete | malformed | 1 / 0 | 4 ms | 6 ms |
+| timeout after the tool has run | complete | duplicate effect | 1 / 2 | 3 ms | 508 ms |
+| control: fragments from two attempts that make valid JSON together | unavailable | malformed | 0 / 1 | — | 4 ms |
+<!-- /failover -->
+
+In the control, provider A sends `{"city": "Pu` and drops, and provider B sends only `ri"}` for a call it never started. Joined, that is `{"city": "Puri"}`: valid JSON, a real city, and not the one the user asked about. The consumer that joins runs the tool for Puri and answers about Puri. The consumer that keeps attempts apart runs nothing and says why: "arguments for a tool call this attempt never started (no id or name)". With no third provider, that turn ends with no answer, which is the right result here.
+
+What the openai client tells the application at each point:
+
+| Failure | What the client raised |
+|---|---|
+| HTTP 503 before any output | `openai.InternalServerError` |
+| connection dropped in the middle of the arguments | `openai.APIConnectionError`, while reading the stream |
+| stream ended cleanly in the middle of the arguments | nothing: the loop just ends, and the only sign is the missing `finish_reason` |
+| no bytes for 0.5 s | `openai.APITimeoutError`, while reading the stream |
+| arguments for a call that was never started | nothing: it hands over a tool-call part with no id and no name |
+
+At which byte is it too late to switch providers without the user noticing? For a tool call, the answer is not a byte in the stream but the moment the tool runs. Before that, the application can drop everything the failed attempt sent and ask again anywhere. After it, the only safe request to repeat is the one that carries the tool's result. For text streamed to a person, the same moment comes with the first word shown; that case is not tested here.
+
+[docs/failover.html](docs/failover.html) shows the two streams in color, the tool journal, and what the application sees, for each failure point and each consumer. The recorded run is [results/failover.json](results/failover.json). Limits: fake providers and one client library; real providers fail in more ways, and this doesn't test JavaScript clients or LangChain.
+
 ## Run it
 
 You need Python 3.10 or newer and Node.js 20 or newer. The JavaScript libraries are installed once, from the lock file in this repository, into `~/.cache/gateway-contract`.
@@ -76,7 +114,7 @@ gateway-contract run --base-url http://localhost:11434/v1 --model qwen2.5:0.5b
 
 The result is a table in the terminal, and a JSON report with every request and answer, shortened to 1,500 characters each. In GitHub Actions the table also goes into the job summary. The exit code is 1 when a call failed.
 
-To see the deviation table on your machine: `gateway-contract deviations`. To try one mistake by hand: `gateway-contract fake --deviation no-tool-index`, then run against `http://127.0.0.1:8090/v1` with the model `fake-model`.
+To see the deviation table on your machine: `gateway-contract deviations`. To run the failover test: `gateway-contract failover`; it exits 1 if the consumer that keeps attempts apart misses an expected result. To try one mistake by hand: `gateway-contract fake --deviation no-tool-index`, then run against `http://127.0.0.1:8090/v1` with the model `fake-model`.
 
 ## What it can't do
 
